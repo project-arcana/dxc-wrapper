@@ -3,7 +3,8 @@ This repo contains multiple versions of DXC - compiled binaries and required inc
 
 Current commit hashes
 dad1cfc308e4a0dd49b2589e10b5427803ea6a6e - 8.07.2021 Release
-416fab6b5c4ba956a320d9131102304da995edfc - July 2024 Release - 1.8.2407 - ACTIVE
+416fab6b5c4ba956a320d9131102304da995edfc - July 2024 Release - 1.8.2407
+b106a961d09221b3c5bdb37be45b679257da08b8 - May 2025 Relase - 1.8.2505.1 (Reports as 1.9) - ACTIVE
 
 Commit hashes are from the DXC github repository, find them using URLs like
 https://github.com/microsoft/DirectXShaderCompiler/commit/7a8c4a20da905a736637595fc6111c3ce033ba21

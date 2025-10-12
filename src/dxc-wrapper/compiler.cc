@@ -292,7 +292,7 @@ IDxcResult* dxcw::compiler::compile_shader_result(shader_description const& shad
     wmem.initialize(1024 + 1024 + 1024 + num_chars_defines, scratch_alloc);
 
     argument_memory argmem;
-    argmem.initialize(30, scratch_alloc);
+    argmem.initialize(64, scratch_alloc);
 
     if (config.filename_for_errors)
     {
@@ -402,12 +402,12 @@ IDxcResult* dxcw::compiler::compile_library_result(library_description const& li
     {
         // SPIR-V specific flags
         // -spirv: output SPIR-V
-        // -fspv-target-env=vulkan1.1: target Vk 1.1
+        // -fspv-target-env=vulkan1.1spirv1.4: target Vk 1.1 and output SPIR-V 1.4
         // -fspv-extension=SPV_NV_ray_tracing: use SKV_NV_ray_tracing (as opposed to the default SPV_KHR_ray_tracing)
         // -fvk-use-dx-layout: no std140/std430/other vulkan-specific layouting, behave just like HLSL->D3D12
         // -fvk-b/t/u/s-shift: shift registers up to avoid overlap, phi-specific
 
-        wchar_t const* spirv_args[] = {L"-spirv", L"-fspv-target-env=vulkan1.1",
+        wchar_t const* spirv_args[] = {L"-spirv", L"-fspv-target-env=vulkan1.1spirv1.4",
                                        //                                       L"-fspv-extension=SPV_NV_ray_tracing",
                                        L"-fvk-use-dx-layout", L"-fspv-reflect", L"-fvk-b-shift", L"0", L"all", L"-fvk-t-shift", L"1000", L"all",
                                        L"-fvk-u-shift", L"2000", L"all", L"-fvk-s-shift", L"3000", L"all"};
