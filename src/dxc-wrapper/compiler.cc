@@ -342,6 +342,12 @@ IDxcResult* dxcw::compiler::compile_shader_result(shader_description const& shad
     else
     {
         argmem.add_arg(L"-O3"); // full optimization
+
+        if (config.embed_debug)
+        {
+            argmem.add_arg(L"-Zi");           // -Zi: build debug information
+            argmem.add_arg(L"-Qembed_debug"); // embed debug info as opposed to creating a PDB
+        }
     }
 
     // profile target
@@ -440,6 +446,12 @@ IDxcResult* dxcw::compiler::compile_library_result(library_description const& li
     else
     {
         argmem.add_arg(L"-O3"); // full optimization
+
+        if (config.embed_debug)
+        {
+            argmem.add_arg(L"-Zi");           // -Zi: build debug information
+            argmem.add_arg(L"-Qembed_debug"); // embed debug info as opposed to creating a PDB
+        }
     }
 
     // defines

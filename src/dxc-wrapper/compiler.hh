@@ -107,6 +107,8 @@ struct compilation_config
     output output_format = output::dxil;
     // disable optimizations (-Od) and embed PDB information into binary (-Zi, -Qembed_debug)
     bool build_debug = false;
+    // embed PDB information into binary (-Zi, -Qembed_debug) without disabling optimization
+    bool embed_debug = false;
 
     // additional paths used for #include directive resolution (optional)
     cc::span<char const* const> additional_include_paths = {};
